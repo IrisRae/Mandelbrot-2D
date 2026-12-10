@@ -16,22 +16,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure (MSVC x64, static runtime)
+      - name: Setup MSVC (x64)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure (Ninja + MSVC, static runtime)
         run: >
-          cmake -S . -B build
-          -G "Visual Studio 17 2022" -A x64
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
           -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 
       - name: Build Release
-        run: cmake --build build --config Release --target mandelbulb
+        run: cmake --build build
 
       - name: Package
         shell: pwsh
         run: |
           $stage = "package"
           New-Item -ItemType Directory -Force -Path "$stage\shaders" | Out-Null
-          Copy-Item "build\Release\mandelbulb.exe" $stage
-          Copy-Item "build\Release\shaders\*" "$stage\shaders"
+          Copy-Item "build\mandelbulb.exe" $stage
+          Copy-Item "build\shaders\*" "$stage\shaders"
           Copy-Item README.md, LICENSE $stage
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $name = "Mandelbrot-2D-$($env:GITHUB_REF_NAME)-windows-x64.zip"
