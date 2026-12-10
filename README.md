@@ -1,8 +1,21 @@
 # Mandelbrot 2D · 二维彩色曼德博分形
 
+[![Release](https://img.shields.io/github/v/release/IrisRae/Mandelbrot-2D?label=release&color=brightgreen)](https://github.com/IrisRae/Mandelbrot-2D/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/IrisRae/Mandelbrot-2D/total?label=downloads)](https://github.com/IrisRae/Mandelbrot-2D/releases)
+[![License](https://img.shields.io/github/license/IrisRae/Mandelbrot-2D?label=license)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)](#)
+
 已将原三维 Mandelbulb 改为复平面上的 Mandelbrot 集：从 `z=0` 开始迭代 `z=z²+c`，外部按平滑逃逸次数着色，迭代预算内未逃逸的区域为黑色。五种配色，无透视、立体光照或三维网格。
 
 为兼容已有 Visual Studio 解决方案与启动脚本，目录、项目及程序文件仍叫 `MandelbulbStudio` / `mandelbulb.exe`；窗口显示 `Mandelbrot 2D`。
+
+## 下载
+
+Windows x64 免安装版：在 [Releases](https://github.com/IrisRae/Mandelbrot-2D/releases/latest) 下载 `Mandelbrot-2D-*-windows-x64.zip`，解压后双击 `mandelbulb.exe`。
+
+**请保留 `shaders/` 目录**——着色器在运行时加载，只拿 exe 会无法渲染。无需安装 Visual C++ 运行库（已静态链接），需要支持 OpenGL 3.3 的显卡驱动。
+
+推送 `v*` 标签会由 GitHub Actions 自动编译并发布新版本。
 
 ## Visual Studio 打开与运行
 
@@ -64,6 +77,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Configura
 
 ## 文件与许可
 
-`src/main.cpp` 负责交互、二维视图、资源限制和验证；`src/shaders/scene.frag` 负责 Mandelbrot 迭代与着色。GLFW 3.4、GLAD 的原许可证保留于 `vendor`。
+`src/main.cpp` 负责交互、二维视图、资源限制和验证；`src/shaders/scene.frag` 负责 Mandelbrot 迭代与着色。GLFW 3.4、GLAD 的原许可证保留于 `vendor`。本项目采用 **MIT License**，见 [`LICENSE`](LICENSE)。
 
 本次修改前的未完成版本备份于上级 `backups/mandelbrot-partial-20261009`；之前的三维备份仍在 `backups/mandelbulb-3d-20261008-231013`。
